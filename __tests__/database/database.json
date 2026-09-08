@@ -24,11 +24,11 @@
       "id": "a8ja",
       "name": "John Barber Doe",
       "email": "john@barber.com",
-      "password": "12345678",
       "location": "-48.486750, -1.427823",
+      "password": "87654321",
       "avatar": "1701655413394-20210902_122753.jpg",
       "createdAt": "2025-03-04T22:04:54.067Z",
-      "updatedAt": "2025-03-04T22:04:54.067Z"
+      "updatedAt": "2026-09-08T01:49:28.660Z"
     },
     {
       "id": "i58a",
