@@ -21,8 +21,8 @@ export default function DashboardTemplate({
 }: DashboardTemplateType) {
   return (
     <main>
-      <header className='flex h-40 flex-row place-content-between justify-between bg-black px-20'>
-        <div className='flex flex-row space-x-14'>
+      <header className='flex h-40 flex-row place-content-between justify-between bg-black px-28 max-md:px-14 fixed top-0 w-full'>
+        <div className='flex flex-row space-x-14 max-md:space-x-8'>
           {props.headerType === 'dashboard' ? (
             <Image src={GoBarberLogo} alt={translate('Barber shop image')} />
           ) : (
@@ -92,7 +92,9 @@ export default function DashboardTemplate({
         </div>
       </header>
 
-      {children}
+     <div className='pt-32 pb-1'>
+       {children}
+     </div> 
     </main>
   );
 }
