@@ -15,9 +15,10 @@ export default function ModalRoot({
   return (
     <>
       {props.isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
         <div
           data-user={props.dataType === 'user'}
-          className='bg-button-text fixed absolute top-[50%] z-100 left-[50%] h-auto w-[864] translate-x-[-50%] rounded-2xl pb-6 data-[user=false]:h-[748] data-[user=true]:translate-y-[-50%]'
+          className='bg-button-text flex flex-col h-auto w-[864] relative rounded-2xl pb-6 data-[user=false]:h-[748]'
         >
           <div className='absolute top-0 left-0 h-full w-full overflow-auto p-8 px-12'>
             <div className='mb-6 flex flex-row place-content-between items-center'>
@@ -30,8 +31,10 @@ export default function ModalRoot({
             </div>
           </div>
 
-          {Render && <Render {...props} />}
-          {children && children}
+            <div className='flex-1'>
+              {children ? children : Render && <Render {...(props as any)} />}
+            </div>
+        </div>
         </div>
       )}
     </>

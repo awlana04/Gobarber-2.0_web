@@ -4,7 +4,7 @@ import { Row } from '@/molecules/row';
 
 export default function ModalRow(props: ModalPropsType) {
   return (
-    <div className='mt-24 flex scale-100 flex-col items-center justify-center'>
+    <div className='mt-24 flex flex-col items-center justify-center'>
       {
         props.dataType === 'barber'
           ? Array.isArray(props.data) &&
