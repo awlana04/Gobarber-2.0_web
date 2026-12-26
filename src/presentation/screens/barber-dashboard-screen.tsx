@@ -1,6 +1,3 @@
-'use client';
-
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 import { HeaderPropsType } from '@/presentation/types/header-props-type';
@@ -24,6 +21,8 @@ type BarberDashboardScreenType = HeaderPropsType &
     afternoonAppointments: AppointmentDataType[];
     eveningAppointments: AppointmentDataType[];
     appointmentsByDate: AppointmentDataType[];
+    seeMore: boolean;
+    setSeeMore(value: boolean): void;
     setAppointmentIDToDelete(id: string): void;
     deleteAppointment(): void;
   };
@@ -31,19 +30,11 @@ type BarberDashboardScreenType = HeaderPropsType &
 export default function BarberDashboardScreen(
   props: BarberDashboardScreenType
 ) {
-  const [seeMore, setSeeMore] = useState(false);
-
-  useEffect(() => {
-    
-    console.log(seeMore)
-  }, [seeMore])
-  
-  
   return (
     <DashboardTemplate {...props} headerType='dashboard'>
       <div
         data-modal={props.isModalOpen}
-        className='my-20 flex mx-auto w-3xl flex-col content-center justify-center place-self-center data-[modal=true]:opacity-30'
+        className='mx-auto my-20 flex w-3xl flex-col content-center justify-center place-self-center data-[modal=true]:opacity-30'
       >
         <section>
           <TodayTitle title='Horários agendados' />
@@ -57,11 +48,12 @@ export default function BarberDashboardScreen(
         </section>
 
         <NextActiveAppointmentRow
+          key={props.nextAppointment && props.nextAppointment.id}
           appointment={props.nextAppointment}
           isBarber={true}
         />
 
-        {props.morningAppointments && 
+        {props.morningAppointments && (
           <AppointmentsByPeriodOfDayRow
             appointments={props.morningAppointments}
             period='morning'
@@ -69,9 +61,9 @@ export default function BarberDashboardScreen(
             setAppointmentIDToDelete={props.setAppointmentIDToDelete}
             setIsModalOpen={props.setIsModalOpen}
           />
-        }
+        )}
 
-        {props.afternoonAppointments &&
+        {props.afternoonAppointments && (
           <AppointmentsByPeriodOfDayRow
             appointments={props.afternoonAppointments}
             period='afternoon'
@@ -79,36 +71,39 @@ export default function BarberDashboardScreen(
             setAppointmentIDToDelete={props.setAppointmentIDToDelete}
             setIsModalOpen={props.setIsModalOpen}
           />
-        }
-       
-       {props.eveningAppointments &&
-         <AppointmentsByPeriodOfDayRow
+        )}
+
+        {props.eveningAppointments && (
+          <AppointmentsByPeriodOfDayRow
             appointments={props.eveningAppointments}
             period='evening'
             deleteAppointment={props.deleteAppointment}
             setAppointmentIDToDelete={props.setAppointmentIDToDelete}
             setIsModalOpen={props.setIsModalOpen}
           />
-       } 
+        )}
 
-       <Button type='button' size='small' onClick={() => setSeeMore(true)}>Ver mais</Button>
+        <Button
+          type='button'
+          size='small'
+          onClick={() => props.setSeeMore(true)}
+        >
+          Ver mais
+        </Button>
 
-       {seeMore && (<div>
-         {props.appointmentsByDate &&
-                  props.appointmentsByDate.map(appointment => (
-                   <AppointmentsByPeriodOfDayRow
-                     key={appointment.date}
-                     appointments={appointment.appointments}
-                     deleteAppointment={props.deleteAppointment}
-                     setAppointmentIDToDelete={props.setAppointmentIDToDelete}
-                     setIsModalOpen={props.setIsModalOpen}
-                     dateText={appointment.date}
-                   />
-                 ))}
-       </div>)}
+        {props.appointmentsByDate && props.seeMore && (
+          <AppointmentsByPeriodOfDayRow
+            appointments={props.appointmentsByDate}
+            deleteAppointment={props.deleteAppointment}
+            setAppointmentIDToDelete={props.setAppointmentIDToDelete}
+            setIsModalOpen={props.setIsModalOpen}
+            dateText={true}
+          />
+        )}
       </div>
 
       <Modal.ModalRoot
+        key={props.user.id}
         data={props.appointments}
         dataType='user'
         headerText='Cancelar agendamento?'
