@@ -6,7 +6,6 @@
       "email": "john@doe.com",
       "password": "12345678",
       "location": "-48.420094, -1.368788",
-      "avatar": "1701655075798-65423909.png",
       "createdAt": "2025-03-04T22:04:54.067Z",
       "updatedAt": "2025-03-04T22:04:54.067Z"
     },
@@ -16,7 +15,6 @@
       "email": "jane@doe.com",
       "password": "12345678",
       "location": "-48.420094, -1.368788",
-      "avatar": "1701655075798-65423909.png",
       "createdAt": "2025-03-04T22:04:54.067Z",
       "updatedAt": "2025-03-04T22:04:54.067Z"
     },
@@ -26,7 +24,6 @@
       "email": "john@barber.com",
       "password": "12345678",
       "location": "-48.486750, -1.427823",
-      "avatar": "1701655413394-20210902_122753.jpg",
       "createdAt": "2025-03-04T22:04:54.067Z",
       "updatedAt": "2025-03-04T22:04:54.067Z"
     },
@@ -36,7 +33,6 @@
       "email": "jane@barber.com",
       "password": "12345678",
       "location": "-48.486750, -1.427823",
-      "avatar": "1701655413394-20210902_122753.jpg",
       "createdAt": "2025-03-04T22:04:54.067Z",
       "updatedAt": "2025-03-04T22:04:54.067Z"
     }
@@ -47,10 +43,6 @@
       "name": "John Barber",
       "location": "-48.486750, -1.427823",
       "description": "A really good place!",
-      "images": [
-        "1701987241940-4de2a165543fd7144fadf33c8db285d1.jpg",
-        "1701987367970-1602886.jpg"
-      ],
       "openAtNight": true,
       "openOnWeekends": false,
       "userId": "a8ja",
@@ -62,7 +54,6 @@
         "email": "john@barber.com",
         "password": "12345678",
         "location": "-48.486750, -1.427823",
-        "avatar": "1701655413394-20210902_122753.jpg",
         "createdAt": "2025-03-04T22:04:54.067Z",
         "updatedAt": "2025-03-04T22:04:54.067Z"
       }
@@ -72,10 +63,6 @@
       "name": "Jane Barber",
       "location": "-48.486750, -1.427823",
       "description": "A really good place!",
-      "images": [
-        "1701987241940-4de2a165543fd7144fadf33c8db285d1.jpg",
-        "1701987367970-1602886.jpg"
-      ],
       "openAtNight": true,
       "openOnWeekends": false,
       "userId": "i58a",
@@ -87,7 +74,6 @@
         "email": "jane@barber.com",
         "password": "12345678",
         "location": "-48.486750, -1.427823",
-        "avatar": "1701655413394-20210902_122753.jpg",
         "createdAt": "2025-03-04T22:04:54.067Z",
         "updatedAt": "2025-03-04T22:04:54.067Z"
       }
@@ -95,40 +81,44 @@
   ],
   "appointments": [
     {
-      "date": "2025-07-24T20:00:00Z",
+      "id": "c918",
+      "date": "2026-12-29T20:00:00Z",
       "userId": "78c3",
       "barberId": "98k1"
     },
     {
-      "date": "2025-07-29T17:00:00Z",
+      "id": "d981",
+      "date": "2026-12-29T21:00:00Z",
       "userId": "b3ae",
       "barberId": "98k1"
     },
     {
-      "date": "2025-07-22T10:00:00Z",
+      "id": "9a8m",
+      "date": "2026-12-29T17:00:00Z",
       "userId": "a8ja",
       "barberId": "98k1"
     },
     {
-      "date": "2025-07-07T15:00:00Z",
+      "id": "98ah",
+      "date": "2026-12-29T11:00:00Z",
       "userId": "i58a",
       "barberId": "98k1"
     },
     {
       "id": "81c2",
-      "date": "2025-07-24T20:00:00Z",
+      "date": "2026-12-30T12:00:00Z",
       "userId": "78c3",
       "barberId": "98k1"
     },
     {
       "id": "98a1",
-      "date": "2025-07-29T12:00:00Z",
+      "date": "2026-12-30T13:00:00Z",
       "userId": "b3ae",
       "barberId": "98k1"
     },
     {
       "id": "15a2",
-      "date": "2025-08-07T22:00:00Z",
+      "date": "2026-12-30T15:00:00Z",
       "userId": "i58a",
       "barberId": "98k1"
     }
