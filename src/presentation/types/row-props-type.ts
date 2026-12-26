@@ -4,7 +4,7 @@ export type RowPropsType = {
   isModal?: boolean;
   textblack?: boolean;
   size: 'small' | 'medium' | 'large' | 'extra-large';
-  data: BarberDataType & UserDataType;
+  data: (UserDataType & BarberDataType) | UserDataType | BarberDataType;
   dataType: 'user' | 'barber';
   date?: number | Date;
   hour?: number | Date;

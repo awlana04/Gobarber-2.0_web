@@ -3,6 +3,7 @@ import { AppointmentDataType } from '@/infra/types/data-type';
 
 import useHandleAppointmentsByPeriodsOfTheDay from '@/hooks/use-handle-appointments-by-periods-of-the-day';
 import useHandleIsModalOpen from '@/hooks/use-handle-is-modal-open';
+import useHandleSeeMore from '@/hooks/use-handle-see-more';
 
 import BarberDashboardScreen from '@/screens/barber-dashboard-screen';
 
@@ -25,6 +26,7 @@ export default function BarberDashboardPage(
     appointments: props.appointments,
   });
   const { isModalOpen, setIsModalOpen } = useHandleIsModalOpen();
+  const { seeMore, setSeeMore } = useHandleSeeMore();
 
   return (
     <BarberDashboardScreen
@@ -35,6 +37,8 @@ export default function BarberDashboardPage(
       afternoonAppointments={nextAfternoonAppointments}
       eveningAppointments={nextEveningAppointments}
       appointmentsByDate={appointmentsByDate}
+      seeMore={seeMore}
+      setSeeMore={setSeeMore}
       {...props}
     />
   );

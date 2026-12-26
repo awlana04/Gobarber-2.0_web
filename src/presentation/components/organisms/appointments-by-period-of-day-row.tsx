@@ -1,4 +1,4 @@
-import { format, isSameDay, isToday, parseISO } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { FiCalendar } from 'react-icons/fi';
 
 import { ModalPropsType } from '@/presentation/types/modal-props-type';
@@ -13,7 +13,7 @@ type ModalCorePropsType = Pick<Partial<ModalPropsType>, 'setIsModalOpen'>;
 type AppointmentsByPeriodOfDayRowPropsType = ModalCorePropsType & {
   appointments: AppointmentDataType[];
   period?: 'morning' | 'afternoon' | 'evening';
-  dateText?: string;
+  dateText?: boolean;
   rowDirection?: 'left' | 'right';
   setAppointmentIDToDelete?(id: string): void;
   deleteAppointment?(): void;
@@ -27,10 +27,11 @@ export default function AppointmentsByPeriodOfDayRow(
       {props.appointments.length >= 1 && (
         <section className='my-4 mt-12'>
           <h6 className='text-grey text-xl'>
-            {(props.period === 'morning' && 'Manhã') ||
+            {(props.period && props.period === 'morning' && 'Manhã') ||
               (props.period === 'afternoon' && 'Tarde') ||
-              (props.period === 'evening' && 'Noite') ||
-              props.dateText}
+              (props.period === 'evening' && 'Noite')}
+            {props.dateText &&
+              props.appointments.map((appointment) => `${appointment.date}`)}
           </h6>
           <div
             data-color={
@@ -39,9 +40,9 @@ export default function AppointmentsByPeriodOfDayRow(
             className='data-[color=true]:bg-button-text bg-grey my-4 h-0.5 w-3xl rounded-full'
           />
 
-          {props.appointments.map((appointment) => (
+          {props.appointments.map((appointment, index) => (
             <div
-              key={appointment.id}
+              key={index}
               className='my-4 flex w-3xl flex-row place-content-between'
               onClick={() => {
                 {

@@ -33,16 +33,21 @@ export default function RowRoot({
           props.size === 'medium' ||
           props.size === 'large' ? (
             <AvatarImage
-              src={props.data.user ? props.data.user.avatar : props.data.avatar}
+              src={
+                'user' in props.data
+                  ? props.data.user.avatar
+                  : props.data.avatar
+              }
               size='small'
             />
           ) : (
             <AvatarImage
-              src={props.data.user ? props.data.user.avatar : props.data.avatar}
-              size={
-                (props.size === 'small' && 'small') ||
-                (props.size === 'extra-large' && 'medium')
+              src={
+                'user' in props.data
+                  ? props.data.user.avatar
+                  : props.data.avatar
               }
+              size={props.size === 'small' ? 'small' : 'medium'}
             />
           )}
 
@@ -52,7 +57,7 @@ export default function RowRoot({
             data-size={props.size}
             className='data-[textblack=true]:text-background truncate data-[modal=true]:left-32 data-[modal=true]:w-96 data-[size=extra-large]:text-xl data-[size=extra-large]:font-semibold data-[size=small]:absolute data-[size=small]:left-28 data-[size=small]:w-44'
           >
-            {props.data.user ? props.data.user.name : props.data.name}
+            {'user' in props.data ? props.data.user.name : props.data.name}
           </h5>
         </div>
 
