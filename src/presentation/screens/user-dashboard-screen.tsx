@@ -89,6 +89,7 @@ export default function UserDashboardScreen(props: UserDashboardScreenType) {
             {props.sortedLastBarbers.map((barber) => (
               <Row.RowRoot
                 key={barber.id}
+                dataType='barber'
                 size='small'
                 textblack={true}
                 data={barber}
