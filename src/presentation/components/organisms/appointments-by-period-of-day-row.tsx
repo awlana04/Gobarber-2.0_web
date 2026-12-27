@@ -1,4 +1,3 @@
-import { format, parseISO } from 'date-fns';
 import { FiCalendar } from 'react-icons/fi';
 
 import { ModalPropsType } from '@/presentation/types/modal-props-type';
@@ -13,7 +12,7 @@ type ModalCorePropsType = Pick<Partial<ModalPropsType>, 'setIsModalOpen'>;
 type AppointmentsByPeriodOfDayRowPropsType = ModalCorePropsType & {
   appointments: AppointmentDataType[];
   period?: 'morning' | 'afternoon' | 'evening';
-  dateText?: boolean;
+  dateText?: string;
   rowDirection?: 'left' | 'right';
   setAppointmentIDToDelete?(id: string): void;
   deleteAppointment?(): void;
@@ -30,8 +29,7 @@ export default function AppointmentsByPeriodOfDayRow(
             {(props.period && props.period === 'morning' && 'Manhã') ||
               (props.period === 'afternoon' && 'Tarde') ||
               (props.period === 'evening' && 'Noite')}
-            {props.dateText &&
-              props.appointments.map((appointment) => `${appointment.date}`)}
+            {props.dateText && props.dateText}
           </h6>
           <div
             data-color={
@@ -53,12 +51,12 @@ export default function AppointmentsByPeriodOfDayRow(
                 }
               }}
             >
-              {!props.rowDirection || props.rowDirection === 'left' ? (
+              {props.rowDirection === 'left' ? (
                 <div className='flex w-3xl flex-row justify-between'>
                   <TextWithIcon
                     icon={FiCalendar}
                     color='orange-grey'
-                    text={format(parseISO(String(appointment.date)), 'HH:mm')}
+                    text={`${appointment.date}`}
                   />
                   <Row.RowRoot
                     data={appointment.user}
