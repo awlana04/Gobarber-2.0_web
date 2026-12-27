@@ -20,7 +20,10 @@ type BarberDashboardScreenType = HeaderPropsType &
     morningAppointments: AppointmentDataType[];
     afternoonAppointments: AppointmentDataType[];
     eveningAppointments: AppointmentDataType[];
-    appointmentsByDate: AppointmentDataType[];
+    appointmentsByDate: Array<{
+      appointments: AppointmentDataType[];
+      date: Date;
+    }>;
     seeMore: boolean;
     setSeeMore(value: boolean): void;
     setAppointmentIDToDelete(id: string): void;
@@ -91,15 +94,18 @@ export default function BarberDashboardScreen(
           Ver mais
         </Button>
 
-        {props.appointmentsByDate && props.seeMore && (
-          <AppointmentsByPeriodOfDayRow
-            appointments={props.appointmentsByDate}
-            deleteAppointment={props.deleteAppointment}
-            setAppointmentIDToDelete={props.setAppointmentIDToDelete}
-            setIsModalOpen={props.setIsModalOpen}
-            dateText={true}
-          />
-        )}
+        {props.appointmentsByDate &&
+          props.seeMore &&
+          props.appointmentsByDate.map(({ appointments, date }, index) => (
+            <AppointmentsByPeriodOfDayRow
+              key={index}
+              appointments={appointments}
+              deleteAppointment={props.deleteAppointment}
+              setAppointmentIDToDelete={props.setAppointmentIDToDelete}
+              setIsModalOpen={props.setIsModalOpen}
+              dateText={`${date}`}
+            />
+          ))}
       </div>
 
       <Modal.ModalRoot
