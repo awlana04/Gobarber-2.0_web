@@ -2,7 +2,10 @@ import Link from 'next/link';
 
 import { HeaderPropsType } from '@/presentation/types/header-props-type';
 import { ModalIsAndSetModalPropsType } from '@/presentation/types/modal-props-type';
-import { AppointmentDataType } from '@/infra/types/data-type';
+import {
+  AppointmentDataType,
+  AppointmentStringDateAndHourType,
+} from '@/infra/types/data-type';
 
 import DashboardTemplate from '@/templates/dashboard-template';
 
@@ -13,16 +16,20 @@ import NextActiveAppointmentRow from '@/components/organisms/next-active-appoint
 import AppointmentsByPeriodOfDayRow from '@/components/organisms/appointments-by-period-of-day-row';
 import { Modal } from '@/components/organisms/modal';
 
+type AppointmentStringDateType = Omit<AppointmentDataType, 'date'> & {
+  date: string;
+};
+
 type BarberDashboardScreenType = HeaderPropsType &
   ModalIsAndSetModalPropsType & {
     appointments: AppointmentDataType[];
-    nextAppointment: AppointmentDataType | undefined;
-    morningAppointments: AppointmentDataType[];
-    afternoonAppointments: AppointmentDataType[];
-    eveningAppointments: AppointmentDataType[];
+    nextAppointment: AppointmentStringDateAndHourType | undefined;
+    morningAppointments: AppointmentStringDateAndHourType[];
+    afternoonAppointments: AppointmentStringDateAndHourType[];
+    eveningAppointments: AppointmentStringDateAndHourType[];
     appointmentsByDate: Array<{
-      appointments: AppointmentDataType[];
-      date: Date;
+      date: string;
+      appointments: AppointmentStringDateAndHourType[];
     }>;
     seeMore: boolean;
     setSeeMore(value: boolean): void;

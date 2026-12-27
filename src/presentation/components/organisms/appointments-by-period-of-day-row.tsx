@@ -1,7 +1,7 @@
 import { FiCalendar } from 'react-icons/fi';
 
 import { ModalPropsType } from '@/presentation/types/modal-props-type';
-import { AppointmentDataType } from '@/infra/types/data-type';
+import { AppointmentStringDateAndHourType } from '@/infra/types/data-type';
 
 import TextWithIcon from '@/atoms/text-with-icon';
 
@@ -10,7 +10,7 @@ import { Row } from '@/molecules/row';
 type ModalCorePropsType = Pick<Partial<ModalPropsType>, 'setIsModalOpen'>;
 
 type AppointmentsByPeriodOfDayRowPropsType = ModalCorePropsType & {
-  appointments: AppointmentDataType[];
+  appointments: AppointmentStringDateAndHourType[];
   period?: 'morning' | 'afternoon' | 'evening';
   dateText?: string;
   rowDirection?: 'left' | 'right';
