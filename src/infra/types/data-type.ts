@@ -24,6 +24,13 @@ export type AppointmentDataType = EntityMappedType<
   }>
 >;
 
+export type AppointmentStringDateAndHourType = Omit<
+  AppointmentDataType & { hour: string },
+  'date'
+> & {
+  date: Date | string;
+};
+
 export type DataType = {
   user: UserDataType;
   token: string;
