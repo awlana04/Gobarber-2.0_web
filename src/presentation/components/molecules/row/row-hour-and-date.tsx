@@ -1,7 +1,5 @@
 import { FiCalendar, FiClock } from 'react-icons/fi';
 
-import { format } from 'date-fns';
-
 import { RowPropsType } from '@/presentation/types/row-props-type';
 
 import TextWithIcon from '@/atoms/text-with-icon';
@@ -20,7 +18,7 @@ export default function RowHourAndDate(props: RowPropsType) {
         className='text-input-text flex flex-row data-[date=false]:my-1.5'
       >
         {props.dataType === 'barber' ? (
-          props.data.openOnWeekends ? (
+          'openOnWeekends' in props.data && props.data.openOnWeekends ? (
             <TextWithIcon
               icon={FiCalendar}
               color='grey'
@@ -35,7 +33,11 @@ export default function RowHourAndDate(props: RowPropsType) {
           )
         ) : (
           props.date && (
-            <TextWithIcon icon={FiCalendar} color='grey' text={props.date!} />
+            <TextWithIcon
+              icon={FiCalendar}
+              color='grey'
+              text={`${props.date}`}
+            />
           )
         )}
       </div>
@@ -45,7 +47,7 @@ export default function RowHourAndDate(props: RowPropsType) {
         className='text-input-text flex flex-row data-[date=false]:my-1.5'
       >
         {props.dataType === 'barber' ? (
-          props.data.openAtNight ? (
+          'openAtNight' in props.data && props.data.openAtNight ? (
             <TextWithIcon
               icon={FiClock}
               color='grey'
@@ -63,7 +65,7 @@ export default function RowHourAndDate(props: RowPropsType) {
             <TextWithIcon
               icon={FiClock}
               color='grey'
-              text={format(props.hour, 'HH:mm')!}
+              text={props.hour && `${props.hour}`}
             />
           )
         )}
