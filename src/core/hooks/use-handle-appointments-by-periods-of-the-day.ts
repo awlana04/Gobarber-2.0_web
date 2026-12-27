@@ -42,58 +42,63 @@ const useHandleAppointmentsByPeriodsOfTheDay = (
     if (nextAppointmentDate !== undefined) {
       nextAppointmentDateId = nextAppointmentDate.id;
 
-      return nextAppointmentDate;
+      return {
+        ...nextAppointmentDate,
+        date: format(nextAppointmentDate.date, 'dd/MM/yy'),
+        hour: format(nextAppointmentDate.date, 'HH:mm'),
+      };
     }
   }, [availableAppointments]);
 
+  const filterMorningAppointments = useMemo(() => {
+    return appointmentDate
+      .filter(
+        (appointment) => parseISO(String(appointment.date)).getHours() < 12
+      )
+      .map((appointment) => {
+        return { ...appointment, date: format(appointment.date, 'HH:mm') };
+      });
+  }, [availableAppointments]);
+
+  const filterAfternoonAppointments = useMemo(() => {
+    return appointmentDate
+      .filter(
+        (appointment) =>
+          parseISO(String(appointment.date)).getHours() >= 12 &&
+          parseISO(String(appointment.date)).getHours() < 18
+      )
+      .map((appointment) => {
+        return { ...appointment, date: format(appointment.date, 'HH:mm') };
+      });
+  }, [availableAppointments]);
+
+  const filterEveningAppointments = useMemo(() => {
+    return appointmentDate
+      .filter(
+        (appointment) =>
+          parseISO(String(appointment.date)).getHours() >= 18 &&
+          parseISO(String(appointment.date)).getHours() <= 20
+      )
+      .map((appointment) => {
+        return { ...appointment, date: format(appointment.date, 'HH:mm') };
+      });
+  }, [availableAppointments]);
+
   const nextMorningAppointments = useMemo(() => {
-    return appointmentDate.filter(
-      (appointment) =>
-        isToday(appointment.date) ||
-        (isTomorrow(appointment.date) &&
-          parseISO(String(appointment.date)).getHours() < 12)
+    return filterMorningAppointments.filter(
+      (appointment) => isToday(appointment.date) || isTomorrow(appointment.date)
     );
   }, [availableAppointments]);
 
   const nextAfternoonAppointments = useMemo(() => {
-    return appointmentDate.filter(
-      (appointment) =>
-        isToday(appointment.date) ||
-        (isTomorrow(appointment.date) &&
-          parseISO(String(appointment.date)).getHours() >= 12 &&
-          parseISO(String(appointment.date)).getHours() < 18)
+    return filterAfternoonAppointments.filter(
+      (appointment) => isToday(appointment.date) || isTomorrow(appointment.date)
     );
   }, [availableAppointments]);
 
   const nextEveningAppointments = useMemo(() => {
-    return appointmentDate.filter(
-      (appointment) =>
-        isToday(appointment.date) ||
-        (isTomorrow(appointment.date) &&
-          parseISO(String(appointment.date)).getHours() >= 18 &&
-          parseISO(String(appointment.date)).getHours() <= 20)
-    );
-  }, [availableAppointments]);
-
-  const filterMorningAppointments = useMemo(() => {
-    return appointmentDate.filter(
-      (appointment) => parseISO(String(appointment.date)).getHours() < 12
-    );
-  }, [availableAppointments]);
-
-  const filterAfternoonAppointments = useMemo(() => {
-    return appointmentDate.filter(
-      (appointment) =>
-        parseISO(String(appointment.date)).getHours() >= 12 &&
-        parseISO(String(appointment.date)).getHours() < 18
-    );
-  }, [availableAppointments]);
-
-  const filterEveningAppointments = useMemo(() => {
-    return appointmentDate.filter(
-      (appointment) =>
-        parseISO(String(appointment.date)).getHours() >= 18 &&
-        parseISO(String(appointment.date)).getHours() <= 20
+    return filterEveningAppointments.filter(
+      (appointment) => isToday(appointment.date) || isTomorrow(appointment.date)
     );
   }, [availableAppointments]);
 
@@ -126,8 +131,13 @@ const useHandleAppointmentsByPeriodsOfTheDay = (
     return orderDate
       .map((date) => {
         return {
-          date: format(parseISO(date), "d 'de' MMMM 'de' yyyy"),
-          appointments: byDate[date],
+          date: format(parseISO(date), "d 'de' MMMM 'de' yyyy", {
+            locale: ptBR,
+          }),
+          appointments: byDate[date].map((appointment) => ({
+            ...appointment,
+            date: format(appointment.date, 'HH:mm'),
+          })),
         };
       })
       .slice(0, 2);
@@ -135,12 +145,12 @@ const useHandleAppointmentsByPeriodsOfTheDay = (
 
   return {
     nextAppointment,
-    nextMorningAppointments,
-    nextAfternoonAppointments,
-    nextEveningAppointments,
     filterMorningAppointments,
     filterAfternoonAppointments,
     filterEveningAppointments,
+    nextMorningAppointments,
+    nextAfternoonAppointments,
+    nextEveningAppointments,
     appointmentsByDate,
   };
 };
