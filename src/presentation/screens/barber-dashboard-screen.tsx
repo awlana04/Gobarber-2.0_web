@@ -16,10 +16,6 @@ import NextActiveAppointmentRow from '@/components/organisms/next-active-appoint
 import AppointmentsByPeriodOfDayRow from '@/components/organisms/appointments-by-period-of-day-row';
 import { Modal } from '@/components/organisms/modal';
 
-type AppointmentStringDateType = Omit<AppointmentDataType, 'date'> & {
-  date: string;
-};
-
 type BarberDashboardScreenType = HeaderPropsType &
   ModalIsAndSetModalPropsType & {
     appointments: AppointmentDataType[];
@@ -44,7 +40,7 @@ export default function BarberDashboardScreen(
     <DashboardTemplate {...props} headerType='dashboard'>
       <div
         data-modal={props.isModalOpen}
-        className='mx-auto my-20 flex w-3xl flex-col content-center justify-center place-self-center data-[modal=true]:opacity-30'
+        className='flex flex-col content-center justify-center place-self-center data-[modal=true]:opacity-30 max-sm:my-4 max-sm:w-full max-sm:items-center sm:mx-auto sm:my-12 sm:w-2xl lg:my-20 lg:w-3xl'
       >
         <section>
           <TodayTitle title='Horários agendados' />
@@ -57,62 +53,64 @@ export default function BarberDashboardScreen(
           </Link>
         </section>
 
-        <NextActiveAppointmentRow
-          key={props.nextAppointment && props.nextAppointment.id}
-          appointment={props.nextAppointment}
-          isBarber={true}
-        />
-
-        {props.morningAppointments && (
-          <AppointmentsByPeriodOfDayRow
-            appointments={props.morningAppointments}
-            period='morning'
-            deleteAppointment={props.deleteAppointment}
-            setAppointmentIDToDelete={props.setAppointmentIDToDelete}
-            setIsModalOpen={props.setIsModalOpen}
+        <div className='flex flex-col justify-center max-sm:items-center'>
+          <NextActiveAppointmentRow
+            key={props.nextAppointment && props.nextAppointment.id}
+            appointment={props.nextAppointment}
+            isBarber={true}
           />
-        )}
 
-        {props.afternoonAppointments && (
-          <AppointmentsByPeriodOfDayRow
-            appointments={props.afternoonAppointments}
-            period='afternoon'
-            deleteAppointment={props.deleteAppointment}
-            setAppointmentIDToDelete={props.setAppointmentIDToDelete}
-            setIsModalOpen={props.setIsModalOpen}
-          />
-        )}
-
-        {props.eveningAppointments && (
-          <AppointmentsByPeriodOfDayRow
-            appointments={props.eveningAppointments}
-            period='evening'
-            deleteAppointment={props.deleteAppointment}
-            setAppointmentIDToDelete={props.setAppointmentIDToDelete}
-            setIsModalOpen={props.setIsModalOpen}
-          />
-        )}
-
-        <Button
-          type='button'
-          size='small'
-          onClick={() => props.setSeeMore(true)}
-        >
-          Ver mais
-        </Button>
-
-        {props.appointmentsByDate &&
-          props.seeMore &&
-          props.appointmentsByDate.map(({ appointments, date }, index) => (
+          {props.morningAppointments && (
             <AppointmentsByPeriodOfDayRow
-              key={index}
-              appointments={appointments}
+              appointments={props.morningAppointments}
+              period='morning'
               deleteAppointment={props.deleteAppointment}
               setAppointmentIDToDelete={props.setAppointmentIDToDelete}
               setIsModalOpen={props.setIsModalOpen}
-              dateText={`${date}`}
             />
-          ))}
+          )}
+
+          {props.afternoonAppointments && (
+            <AppointmentsByPeriodOfDayRow
+              appointments={props.afternoonAppointments}
+              period='afternoon'
+              deleteAppointment={props.deleteAppointment}
+              setAppointmentIDToDelete={props.setAppointmentIDToDelete}
+              setIsModalOpen={props.setIsModalOpen}
+            />
+          )}
+
+          {props.eveningAppointments && (
+            <AppointmentsByPeriodOfDayRow
+              appointments={props.eveningAppointments}
+              period='evening'
+              deleteAppointment={props.deleteAppointment}
+              setAppointmentIDToDelete={props.setAppointmentIDToDelete}
+              setIsModalOpen={props.setIsModalOpen}
+            />
+          )}
+
+          <Button
+            type='button'
+            size='small'
+            onClick={() => props.setSeeMore(true)}
+          >
+            Ver mais
+          </Button>
+
+          {props.appointmentsByDate &&
+            props.seeMore &&
+            props.appointmentsByDate.map(({ appointments, date }, index) => (
+              <AppointmentsByPeriodOfDayRow
+                key={index}
+                appointments={appointments}
+                deleteAppointment={props.deleteAppointment}
+                setAppointmentIDToDelete={props.setAppointmentIDToDelete}
+                setIsModalOpen={props.setIsModalOpen}
+                dateText={`${date}`}
+              />
+            ))}
+        </div>
       </div>
 
       <Modal.ModalRoot
