@@ -16,8 +16,8 @@ export default function TodayTitle(props: TodayTitlePropsType) {
 
   return (
     <div>
-      <h1 className='text-4xl font-bold'>{props.title}</h1>
-      <p className='text-orange mt-4 mb-2 text-xl'>
+      <h1 className='font-bold max-sm:text-2xl sm:text-4xl'>{props.title}</h1>
+      <p className='text-orange mb-2 max-sm:mt-3 sm:mt-4 sm:text-xl'>
         Hoje | {selectedDateAsText} | {selectedWeekDay}
       </p>
     </div>

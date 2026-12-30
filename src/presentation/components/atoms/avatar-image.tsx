@@ -11,14 +11,14 @@ export default function AvatarImage({ src, size }: AvatarImageType) {
       {src ? (
         <Image
           data-size={size}
-          className='h-24 w-24 rounded-full data-[size=extra-large]:h-44 data-[size=extra-large]:w-44 data-[size=medium]:h-20 data-[size=medium]:w-20 data-[size=small]:h-16 data-[size=small]:w-16'
+          className='rounded-full max-sm:h-16 max-sm:w-16 sm:h-24 sm:w-24 sm:data-[size=small]:h-16 sm:data-[size=small]:w-16 lg:data-[size=medium]:h-20 lg:data-[size=medium]:w-20 xl:data-[size=extra-large]:h-44 xl:data-[size=extra-large]:w-44'
           src={`${process.env.NEXT_PUBLIC_BACKEND_URI}/files/${src}`}
           alt={'User avatar'}
-          width={24}
-          height={24}
+          width={0}
+          height={0}
         />
       ) : (
-        <div className='bg-grey h-24 w-24 rounded-full' />
+        <div className='bg-grey rounded-full max-sm:h-16 max-sm:w-16 sm:h-24 sm:w-24' />
       )}
     </>
   );
