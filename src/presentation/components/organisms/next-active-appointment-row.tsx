@@ -16,7 +16,7 @@ export default function NextActiveAppointmentRow(
         <section>
           <h3
             data-type={props.isBarber === false}
-            className='text-grey mt-12 mb-5 text-xl data-[type=true]:mt-4'
+            className='text-grey mb-5 text-xl data-[type=true]:mt-4 max-sm:mt-8 sm:mt-12'
           >
             {props.isBarber ? (
               <p>Atendimento a seguir</p>

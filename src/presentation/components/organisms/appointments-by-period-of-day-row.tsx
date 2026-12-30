@@ -24,7 +24,7 @@ export default function AppointmentsByPeriodOfDayRow(
   return (
     <div>
       {props.appointments.length >= 1 && (
-        <section className='my-4 mt-12'>
+        <section className='my-4 mt-12 max-sm:mb-10'>
           <h6 className='text-grey text-xl'>
             {(props.period && props.period === 'morning' && 'Manhã') ||
               (props.period === 'afternoon' && 'Tarde') ||
@@ -35,13 +35,13 @@ export default function AppointmentsByPeriodOfDayRow(
             data-color={
               props.rowDirection === 'left' || props.rowDirection === undefined
             }
-            className='data-[color=true]:bg-button-text bg-grey my-4 h-0.5 w-3xl rounded-full'
+            className='data-[color=true]:bg-button-text bg-grey my-4 h-0.5 rounded-full max-sm:w-full sm:w-3xl'
           />
 
           {props.appointments.map((appointment, index) => (
             <div
               key={index}
-              className='my-4 flex w-3xl flex-row place-content-between'
+              className='my-4 flex flex-row place-content-between max-sm:w-full sm:w-3xl'
               onClick={() => {
                 {
                   if (props.setAppointmentIDToDelete) {
@@ -52,7 +52,7 @@ export default function AppointmentsByPeriodOfDayRow(
               }}
             >
               {props.rowDirection === 'left' ? (
-                <div className='flex w-3xl flex-row justify-between'>
+                <div className='flex flex-row justify-between max-sm:w-full sm:w-3xl'>
                   <TextWithIcon
                     icon={FiCalendar}
                     color='orange-grey'
