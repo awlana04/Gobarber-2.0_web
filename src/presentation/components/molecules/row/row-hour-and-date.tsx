@@ -11,7 +11,7 @@ export default function RowHourAndDate(props: RowPropsType) {
     <div
       data-modal={props.isModal}
       data-size={props.size}
-      className='flex w-52 flex-col place-content-start place-items-start items-start justify-start text-base data-[size=extra-large]:w-32 data-[size=extra-large]:text-xl data-[size=small]:invisible data-[size=small]:group-hover:visible'
+      className='flex flex-col place-content-start place-items-start items-start justify-start text-base data-[size=small]:invisible data-[size=small]:group-hover:visible max-sm:mr-4 max-sm:text-sm sm:mr-10 xl:data-[size=extra-large]:text-xl'
     >
       <div
         data-date={!!props.date || !!props.hour || props.dataType === 'barber'}
