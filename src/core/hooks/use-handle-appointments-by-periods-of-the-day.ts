@@ -106,10 +106,7 @@ const useHandleAppointmentsByPeriodsOfTheDay = (
     const byDate: Record<string, typeof props.appointments> = {};
 
     appointmentDate
-      .filter(
-        (appointment) =>
-          !isToday(appointment.date) && !isTomorrow(appointment.date)
-      )
+      .filter((appointment) => !isToday(appointment.date))
       .forEach((appointment) => {
         const isoDate = format(
           parseISO(String(appointment.date)),
