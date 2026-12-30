@@ -21,10 +21,14 @@ export default function DashboardTemplate({
 }: DashboardTemplateType) {
   return (
     <main>
-      <header className='flex h-40 flex-row place-content-between justify-between bg-black px-28 max-md:px-14 fixed top-0 w-full'>
-        <div className='flex flex-row space-x-14 max-md:space-x-8'>
+      <header className='fixed top-0 flex w-full flex-row place-content-between justify-between bg-black max-sm:h-28 max-sm:px-4 sm:h-32 sm:px-12 md:h-40 md:px-28 lg:px-20'>
+        <div className='flex flex-row sm:space-x-8 lg:space-x-14'>
           {props.headerType === 'dashboard' ? (
-            <Image src={GoBarberLogo} alt={translate('Barber shop image')} />
+            <Image
+              src={GoBarberLogo}
+              alt={translate('Barber shop image')}
+              className='max-sm:h-0 max-sm:w-0 max-sm:opacity-0'
+            />
           ) : (
             <Link
               href='./dashboard'
@@ -36,9 +40,9 @@ export default function DashboardTemplate({
 
           <div
             data-dashboard={props.headerType === 'dashboard'}
-            className='flex flex-row items-center space-x-4 data-[dashboard=false]:absolute data-[dashboard=false]:top-24 data-[dashboard=false]:left-[50%] data-[dashboard=false]:-translate-x-[50%]'
+            className='flex flex-row items-center data-[dashboard=false]:absolute data-[dashboard=false]:top-24 data-[dashboard=false]:left-[50%] data-[dashboard=false]:-translate-x-[50%] sm:space-x-4'
           >
-            <div className='px-4'>
+            <div className='max-sm:pr-3 lg:px-4'>
               {props.headerType !== 'update' && (
                 <AvatarImage
                   src={props.user.avatar}
@@ -52,11 +56,11 @@ export default function DashboardTemplate({
 
             {props.headerType === 'dashboard' && (
               <div>
-                <p className='text-grey text-xl'>
+                <p className='text-grey max-sm:text-md sm:text-xl'>
                   {translate('Welcome')},
                   <br />
                 </p>
-                <span className='text-orange text-xl hover:cursor-pointer hover:underline'>
+                <span className='text-orange max-sm:text-md hover:cursor-pointer hover:underline sm:text-xl'>
                   <Link href='./profile'>{props.user.name}</Link>
                 </span>
               </div>
@@ -64,7 +68,7 @@ export default function DashboardTemplate({
           </div>
         </div>
 
-        <div className='text-grey flex flex-row place-content-end items-center space-x-10 px-10 text-2xl'>
+        <div className='text-grey flex flex-row place-content-end items-center sm:space-x-10 sm:px-10 sm:text-2xl'>
           <div className='group relative hover:cursor-pointer'>
             <FiGlobe />
 
@@ -86,15 +90,13 @@ export default function DashboardTemplate({
           </div>
 
           <FiLogOut
-            className='hover:cursor-pointer'
+            className='hover:cursor-pointer max-sm:invisible'
             onClick={props.logoutOnclick}
           />
         </div>
       </header>
 
-     <div className='pt-32 pb-1'>
-       {children}
-     </div> 
+      <div className='pt-32 pb-1'>{children}</div>
     </main>
   );
 }
