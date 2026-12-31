@@ -23,13 +23,13 @@ export default function ContentTemplate({
         <AsideImage src={props.src} alt={props.alt} />
       )}
 
-      <section className='flex my-20 w-screen flex-col items-center justify-center'>
+      <section className='my-14 flex w-screen flex-col items-center justify-center sm:my-20'>
         <Image
           src={GoBarberLogo}
           alt={translate('Barber shop image')}
           width={0}
           height={0}
-          className='mx-auto max-sm:my-4 max-sm:w-48'
+          className='mx-auto max-sm:mb-4 max-sm:w-48'
         />
 
         {children}
