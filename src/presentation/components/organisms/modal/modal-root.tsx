@@ -15,26 +15,28 @@ export default function ModalRoot({
   return (
     <>
       {props.isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-        <div
-          data-user={props.dataType === 'user'}
-          className='bg-button-text flex flex-col h-auto w-[864] relative rounded-2xl pb-6 data-[user=false]:h-[748]'
-        >
-          <div className='absolute top-0 left-0 h-full w-full overflow-auto p-8 px-12'>
-            <div className='mb-6 flex flex-row place-content-between items-center'>
-              <h2 className='text-orange text-3xl'>{props.headerText}</h2>
+        <div className='fixed inset-0 z-50 flex items-center justify-center'>
+          <div
+            data-user={props.dataType === 'user'}
+            className='bg-button-text relative flex h-auto w-[85%] flex-col rounded-2xl pb-6 data-[user=false]:h-[748] md:w-2xl lg:w-[864]'
+          >
+            <div className='absolute top-0 left-0 h-full w-full overflow-auto p-8 px-12'>
+              <div className='mb-6 flex flex-row place-content-between items-center'>
+                <h2 className='text-orange text-xl md:text-3xl'>
+                  {props.headerText}
+                </h2>
 
-              <FiX
-                onClick={() => props.setIsModalOpen(false)}
-                className='text-input-text text-2xl hover:cursor-pointer hover:text-white'
-              />
+                <FiX
+                  onClick={() => props.setIsModalOpen(false)}
+                  className='text-input-text text-2xl hover:cursor-pointer hover:text-white'
+                />
+              </div>
             </div>
-          </div>
 
             <div className='flex-1'>
               {children ? children : Render && <Render {...(props as any)} />}
             </div>
-        </div>
+          </div>
         </div>
       )}
     </>
