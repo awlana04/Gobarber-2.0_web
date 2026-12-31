@@ -11,7 +11,7 @@ type FooterPageLinkPropsType = {
 
 export default function FooterPageLink(props: FooterPageLinkPropsType) {
   return (
-    <div className='mt-6'>
+    <div className='mt-3 sm:mt-6'>
       {props.type === 'create-account' ? (
         <Link href={'/signin'}>
           <TextWithIcon color='orange' icon={FiLogIn} text='Create account' />
