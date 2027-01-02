@@ -5,7 +5,7 @@ import { format, isSameDay } from 'date-fns';
 import { HeaderPropsType } from '@/presentation/types/header-props-type';
 import { ModalIsAndSetModalPropsType } from '@/presentation/types/modal-props-type';
 import { CalendarPropsType } from '@/presentation/types/calendar-props-type';
-import { AppointmentDataType } from '@/infra/types/data-type';
+import { AppointmentStringDateAndHourType } from '@/infra/types/data-type';
 
 import DashboardTemplate from '@/templates/dashboard-template';
 
@@ -20,9 +20,9 @@ type CalendarType = Required<Omit<CalendarPropsType, 'handleDayClick'>>;
 type CalendarScreenPropsType = HeaderPropsType &
   CalendarType &
   ModalIsAndSetModalPropsType & {
-    morningAppointments: AppointmentDataType[];
-    afternoonAppointments: AppointmentDataType[];
-    eveningAppointments: AppointmentDataType[];
+    morningAppointments: AppointmentStringDateAndHourType[];
+    afternoonAppointments: AppointmentStringDateAndHourType[];
+    eveningAppointments: AppointmentStringDateAndHourType[];
   };
 
 export default function CalendarScreen(props: CalendarScreenPropsType) {
@@ -33,18 +33,21 @@ export default function CalendarScreen(props: CalendarScreenPropsType) {
 
   return (
     <DashboardTemplate {...props} headerType='dashboard'>
-      <div data-modal={props.isModalOpen} className='data-[modal=true]:opacity-30'>
-      <section className='my-4 mt-20 mb-10 flex flex-col items-center justify-center'>
-        <TodayTitle title='Agendamentos por data' />
-      </section>
+      <div
+        data-modal={props.isModalOpen}
+        className='mb-12 data-[modal=true]:opacity-30'
+      >
+        <section className='mt-4 mb-4 flex flex-col items-center justify-center sm:mt-20'>
+          <TodayTitle title='Agendamentos por data' />
+        </section>
 
-      <Calendar
-        appointments={props.appointments}
-        selectedDate={props.selectedDate}
-        setSelectedDate={props.setSelectedDate}
-        handleDayClick={handleDayClick}
-        barber={props.barber}
-      />
+        <Calendar
+          appointments={props.appointments}
+          selectedDate={props.selectedDate}
+          setSelectedDate={props.setSelectedDate}
+          handleDayClick={handleDayClick}
+          barber={props.barber}
+        />
       </div>
 
       <Modal.ModalRoot
@@ -56,7 +59,7 @@ export default function CalendarScreen(props: CalendarScreenPropsType) {
           isSameDay(appointment.date, props.selectedDate!)
         )}
       >
-        <section className='mx-12 mt-12 flex flex-col'>
+        <section className='mx-2 mt-24 flex flex-col lg:mx-12 lg:mt-12'>
           <AppointmentsByPeriodOfDayRow
             appointments={props.morningAppointments}
             period='morning'

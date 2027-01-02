@@ -18,9 +18,9 @@ export default function ModalRoot({
         <div className='fixed inset-0 z-50 flex items-center justify-center'>
           <div
             data-user={props.dataType === 'user'}
-            className='bg-button-text relative flex h-auto w-[85%] flex-col rounded-2xl pb-6 data-[user=false]:h-[748] md:w-2xl lg:w-[864]'
+            className='bg-button-text relative flex h-[90%] w-[90%] flex-col overflow-auto rounded-2xl pb-6 data-[user=false]:h-[748] sm:h-[85%] sm:w-[85%] md:w-2xl lg:w-[864]'
           >
-            <div className='absolute top-0 left-0 h-full w-full overflow-auto p-8 px-12'>
+            <div className='absolute top-0 left-0 h-full w-full p-8 px-12'>
               <div className='mb-6 flex flex-row place-content-between items-center'>
                 <h2 className='text-orange text-xl md:text-3xl'>
                   {props.headerText}

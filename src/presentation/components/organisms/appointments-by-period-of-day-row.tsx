@@ -24,8 +24,8 @@ export default function AppointmentsByPeriodOfDayRow(
   return (
     <div>
       {props.appointments.length >= 1 && (
-        <section className='my-4 mt-12 max-sm:mb-10'>
-          <h6 className='text-grey text-xl'>
+        <section className='my-2 max-sm:mb-10 sm:my-4 lg:mt-12'>
+          <h6 className='text-grey text-xl max-lg:px-4'>
             {(props.period && props.period === 'morning' && 'Manhã') ||
               (props.period === 'afternoon' && 'Tarde') ||
               (props.period === 'evening' && 'Noite')}
@@ -35,13 +35,13 @@ export default function AppointmentsByPeriodOfDayRow(
             data-color={
               props.rowDirection === 'left' || props.rowDirection === undefined
             }
-            className='data-[color=true]:bg-button-text bg-grey my-4 h-0.5 rounded-full max-sm:w-full sm:w-3xl'
+            className='data-[color=true]:bg-button-text bg-grey my-4 h-0.5 rounded-full lg:w-3xl'
           />
 
           {props.appointments.map((appointment, index) => (
             <div
               key={index}
-              className='my-4 flex flex-row place-content-between max-sm:w-full sm:w-3xl'
+              className='my-4 flex flex-row place-content-between lg:w-3xl'
               onClick={() => {
                 {
                   if (props.setAppointmentIDToDelete) {
@@ -52,7 +52,7 @@ export default function AppointmentsByPeriodOfDayRow(
               }}
             >
               {props.rowDirection === 'left' ? (
-                <div className='flex flex-row justify-between max-sm:w-full sm:w-3xl'>
+                <div className='flex flex-row justify-between lg:w-3xl'>
                   <TextWithIcon
                     icon={FiCalendar}
                     color='orange-grey'
