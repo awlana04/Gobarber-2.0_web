@@ -18,7 +18,10 @@ export default function AvatarImage({ src, size }: AvatarImageType) {
           height={0}
         />
       ) : (
-        <div className='bg-grey rounded-full max-sm:h-16 max-sm:w-16 sm:h-24 sm:w-24' />
+        <div
+          data-size={size}
+          className='bg-grey rounded-full data-[size=extra-large]:h-32 data-[size=extra-large]:w-32 max-sm:h-16 max-sm:w-16 sm:h-24 sm:w-24 sm:data-[size=extra-large]:h-44 sm:data-[size=extra-large]:w-44 sm:data-[size=medium]:h-20 sm:data-[size=medium]:w-20 sm:data-[size=small]:h-16 sm:data-[size=small]:w-16'
+        />
       )}
     </>
   );
