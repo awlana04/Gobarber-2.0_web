@@ -46,7 +46,10 @@ export default function DashboardTemplate({
             data-dashboard={props.headerType === 'dashboard'}
             className='flex flex-row items-center data-[dashboard=false]:absolute data-[dashboard=false]:top-24 data-[dashboard=false]:left-[50%] data-[dashboard=false]:-translate-x-[50%] sm:space-x-4'
           >
-            <div className='max-sm:pr-3 lg:px-4'>
+            <div
+              data-isprofile={props.headerType !== 'dashboard'}
+              className='data-[isprofile=true]:-mt-10 max-sm:pr-3 lg:px-4'
+            >
               {props.headerType !== 'update' && (
                 <AvatarImage
                   src={props.user.avatar}
