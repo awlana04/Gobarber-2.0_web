@@ -21,10 +21,10 @@ export default function Button({
       disabled={isButtonDisabled}
       data-color={props.color === 'black'}
       data-size={props.size === 'small'}
-      className='bg-orange text-button-text hover:not-disable:bg-button-hover data-[color=true]:bg-input mx-auto my-auto mt-4 flex h-14 w-96 cursor-pointer items-center justify-center rounded-2xl disabled:opacity-50 data-[color=false]:mt-6 data-[color=false]:mb-6 data-[color=true]:text-start data-[color=true]:text-white data-[size=true]:h-12 data-[size=true]:w-36 max-lg:w-80 max-sm:w-72'
+      className='bg-orange text-button-text hover:not-disabled:bg-button-hover data-[color=true]:bg-input mx-auto my-auto mt-4 flex h-14 w-96 cursor-pointer items-center justify-center rounded-2xl disabled:opacity-50 data-[color=false]:mt-6 data-[color=false]:mb-6 data-[color=true]:text-start data-[color=true]:text-white data-[size=true]:h-12 data-[size=true]:w-36 max-lg:w-80 max-sm:w-72'
     >
       {props.color === 'black' ? (
-        <div className='mx-8 flex flex-row items-center justify-between'>
+        <div className='flex w-full flex-row justify-between px-6'>
           {children}
           <FiArrowRight className='text-2xl' />
         </div>
