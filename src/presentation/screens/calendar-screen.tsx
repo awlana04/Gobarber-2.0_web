@@ -32,10 +32,14 @@ export default function CalendarScreen(props: CalendarScreenPropsType) {
   };
 
   return (
-    <DashboardTemplate {...props} headerType='dashboard'>
+    <DashboardTemplate
+      {...props}
+      headerType='dashboard'
+      modalOpen={props.isModalOpen}
+    >
       <div
         data-modal={props.isModalOpen}
-        className='mb-12 data-[modal=true]:opacity-30'
+        className='mb-12 data-[modal=true]:opacity-10'
       >
         <section className='mt-4 mb-4 flex flex-col items-center justify-center sm:mt-20'>
           <TodayTitle title='Agendamentos por data' />

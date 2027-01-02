@@ -13,6 +13,7 @@ import GoBarberLogo from '@/public/gobarber_logo001.svg';
 type DashboardTemplateType = HeaderPropsType & {
   headerType: 'dashboard' | 'profile' | 'update';
   children: React.ReactNode;
+  modalOpen?: boolean;
 };
 
 export default function DashboardTemplate({
@@ -20,8 +21,11 @@ export default function DashboardTemplate({
   ...props
 }: DashboardTemplateType) {
   return (
-    <main>
-      <header className='fixed top-0 flex w-full flex-row place-content-between justify-between bg-black max-sm:h-28 max-sm:px-4 sm:h-32 sm:px-12 md:h-40 md:px-28 lg:px-20'>
+    <main data-modal={props.modalOpen} className='data-[modal=true]:bg-black'>
+      <header
+        data-modal={props.modalOpen}
+        className='fixed top-0 flex w-full flex-row place-content-between justify-between bg-black data-[modal=true]:opacity-10 max-sm:h-28 max-sm:px-4 sm:h-32 sm:px-12 md:h-40 md:px-28 lg:px-20'
+      >
         <div className='flex flex-row sm:space-x-8 lg:space-x-14'>
           {props.headerType === 'dashboard' ? (
             <Image
