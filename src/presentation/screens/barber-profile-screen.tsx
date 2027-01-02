@@ -14,16 +14,16 @@ export default function BarberProfileScreen(
 ) {
   return (
     <DashboardTemplate {...props} headerType='profile'>
-      <section className='mx-auto mt-44 flex w-96 flex-col place-content-center items-center justify-center place-self-center'>
-        <h3 className='mb-6 place-self-start text-3xl font-medium'>
+      <section className='mx-auto mt-24 flex w-72 flex-col place-content-center items-center justify-center place-self-center sm:mt-32 lg:w-96'>
+        <h3 className='mb-3 place-self-start text-3xl font-medium sm:mb-5'>
           Meu perfil
         </h3>
 
-        <Button type='button' color='black'>
-          <Link href={`./profile/update-user/${props.user.id}`}>
+        <Link href={`./profile/update-user/${props.user.id}`}>
+          <Button type='button' color='black'>
             Atualizar perfil
-          </Link>
-        </Button>
+          </Button>
+        </Link>
         <Link href={`./profile/update-barber/${props.user.id}`}>
           <Button type='button' color='black'>
             Atualizar perfil de barbeiro
